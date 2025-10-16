@@ -17,13 +17,19 @@ class {{name.replace('-', ' ').title().replace(' ', '')}}Recipe(ConanFile):
     # Sources are located in the same place as this recipe, copy them to the recipe
     exports_sources = "*"
 
+    def validate(self):
+        # add validate step for sdk version check
+        if "sifli_sdk_version" in self.conan_data["sources"][self.version]:
+            self.required_sdk_version = self.conan_data["sources"][self.version]['sifli_sdk_version']
+
     def requirements(self):
         # add your package dependencies here, for example:
         # self.requires("fmt/8.1.1")
         pass
    
     def source(self):
-        get(self, **self.conan_data["sources"][self.version], strip_root=True)
+        data = self.conan_data["sources"][self.version]
+        get(self, url=data["url"], sha256=data["sha256"], strip_root=True)
 
     def generate(self):
         pass
