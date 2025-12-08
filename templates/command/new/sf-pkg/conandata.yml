@@ -1,6 +1,0 @@
-sources:
-  "0.0.1":
-    url: "https://github.com/author/pkg-name/releases/download/0.0.1/pkg-name-0.0.1.zip"
-    sha256: "sha256 of the package file"
-    # uncomment line below to enable sdk version check
-    # sifli_sdk_version: ">=2.3 <3.0"
