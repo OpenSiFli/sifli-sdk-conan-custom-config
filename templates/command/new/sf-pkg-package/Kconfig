@@ -1,0 +1,6 @@
+menuconfig PKG_USING_{{name.replace('-', '_').upper()}}
+    bool "Enable {{name}} package"
+    default y
+    help
+        Enable {{name}} package for SiFli SDK
+        Add package-specific options below if needed.

@@ -2,7 +2,7 @@ from conan import ConanFile
 
 class {{name.replace('-', ' ').title().replace(' ', '')}}Recipe(ConanFile):
     name = "{{name}}"
-    version = "{{version|default('0.1.0')}}"
+    version = "{{version|default('0.1')}}"
 
     license = "{{license|default('Apache-2.0')}}"
     user = "{{user}}"

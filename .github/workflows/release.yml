@@ -1,0 +1,41 @@
+name: Release Conan Config
+
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: read
+
+env:
+  ARCHIVE_NAME: sdk.conan-config.v2.4.zip
+  COS_PREFIX: dl/sifli-sdk/
+  FLUSH_URL: https://downloads.sifli.com/dl/sifli-sdk/sdk.conan-config.v2.4.zip
+
+jobs:
+  package-and-sync:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Build release archive
+        run: bash scripts/build_release_zip.sh "${ARCHIVE_NAME}"
+
+      - name: Inspect archive
+        run: unzip -l "dist/${ARCHIVE_NAME}"
+
+      - name: Upload to SiFli mirror
+        uses: OpenSiFli/SiFliMirrorSync@v1
+        with:
+          secret_id: ${{ secrets.COS_DOWNLOAD_SECRET_ID }}
+          secret_key: ${{ secrets.COS_DOWNLOAD_SECRET_KEY }}
+          region: ${{ secrets.COS_DOWNLOAD_REGION }}
+          bucket: ${{ secrets.COS_DOWNLOAD_BUCKET }}
+          prefix: ${{ env.COS_PREFIX }}
+          artifacts: ${{ env.ARCHIVE_NAME }}
+          global: true
+          flush_url: ${{ env.FLUSH_URL }}
+          working_directory: dist

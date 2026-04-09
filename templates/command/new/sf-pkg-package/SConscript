@@ -1,0 +1,14 @@
+from building import *
+import os
+
+cwd = GetCurrentDir()
+
+src = Glob(os.path.join(cwd, 'src', '*.c'))
+inc = [cwd, os.path.join(cwd, 'include')]
+
+group = DefineGroup('{{name}}',
+                    src,
+                    depend = ['PKG_USING_{{name.replace('-', '_').upper()}}'],
+                    CPPPATH = inc)
+
+Return('group')
