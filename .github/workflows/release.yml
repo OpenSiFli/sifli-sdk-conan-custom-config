@@ -9,9 +9,7 @@ permissions:
   contents: read
 
 env:
-  ARCHIVE_NAME: sdk.conan-config.v2.4.zip
   COS_PREFIX: dl/sifli-sdk/
-  FLUSH_URL: https://downloads.sifli.com/dl/sifli-sdk/sdk.conan-config.v2.4.zip
 
 jobs:
   package-and-sync:
@@ -20,6 +18,14 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+
+      - name: Prepare release metadata
+        env:
+          TAG_NAME: ${{ github.ref_name }}
+        run: |
+          archive_name="sdk.conan-config.${TAG_NAME}.zip"
+          echo "ARCHIVE_NAME=${archive_name}" >> "${GITHUB_ENV}"
+          echo "FLUSH_URL=https://downloads.sifli.com/dl/sifli-sdk/${archive_name}" >> "${GITHUB_ENV}"
 
       - name: Build release archive
         run: bash scripts/build_release_zip.sh "${ARCHIVE_NAME}"
